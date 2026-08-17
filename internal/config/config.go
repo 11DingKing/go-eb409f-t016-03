@@ -70,7 +70,7 @@ func Load(path string) (Config, error) {
 	// an omitted one is re-derived from the port below.
 	cfg.HTTPAddr = ""
 	if err := json.Unmarshal(data, &cfg); err != nil {
-		return cfg, fmt.Errorf("parse config %s: %v", path, err)
+		return cfg, fmt.Errorf("parse config %s: %w", path, err)
 	}
 	if cfg.Port <= 0 {
 		cfg.Port = 58393
